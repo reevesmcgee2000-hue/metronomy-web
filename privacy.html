@@ -3,52 +3,491 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta id="themeColorMeta" name="theme-color" content="#FAF9F6" />
   <title>Metronomy — Privacy Policy</title>
   <style>
-    :root { --outer:#F2F0EB; --surface:#FAF9F6; --ink:#141413; --mid:#6E6C66; --rule:#D6D4CE; --red:#DF3B26; }
-    * { box-sizing:border-box; border-radius:0; }
-    body { margin:0; padding:24px 16px; background:var(--outer); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif; line-height:1.6; }
-    main { max-width:640px; margin:0 auto; background:var(--surface); border:1px solid var(--ink); }
-    header { display:flex; align-items:center; justify-content:space-between; padding:16px 20px; border-bottom:1px solid var(--ink); }
-    .brand { display:flex; align-items:center; gap:10px; font-size:12px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; }
-    .pip { width:10px; height:10px; background:var(--red); display:inline-block; }
-    nav a { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink); text-decoration:none; padding:6px 10px; border:1px solid var(--ink); }
-    nav a:hover { background:var(--ink); color:var(--surface); }
-    section { padding:22px 20px; border-bottom:1px solid var(--rule); }
-    h1 { font-size:22px; margin:0 0 6px; letter-spacing:-0.02em; }
-    h2 { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--mid); margin:0 0 8px; }
-    p { margin:0; font-size:14px; color:var(--mid); }
-    strong { color:var(--ink); }
-    a.inline { color:var(--ink); font-weight:600; }
-    footer { padding:14px 20px; font-size:11px; color:var(--mid); display:flex; justify-content:space-between; }
+    :root {
+      --paper-outer: #F2F0EB;
+      --paper-surface: #FAF9F6;
+      --surface-whisper: rgba(24, 24, 22, 0.032);
+      --surface-soft: rgba(24, 24, 22, 0.068);
+      --surface-press: rgba(24, 24, 22, 0.11);
+      --cell-normal-bg: #E5E2D9;
+      --cell-normal-fg: #181816;
+      --track-line: rgba(24, 24, 22, 0.11);
+
+      --ink: #181816;
+      --ink-soft: #45433E;
+      --ink-hover: #2B2B28;
+      --on-ink: #FAF9F6;
+      --gray-mid: #78756E;
+      --gray-muted: #A6A39B;
+
+      --signal-red: #DC402C;
+      --signal-red-hover: #C63623;
+      --signal-red-soft: rgba(220, 64, 44, 0.11);
+
+      --radius-xs: 3px;
+      --radius-sm: 5px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+      --chassis-shadow: 0 20px 56px rgba(0, 0, 0, 0.07);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="paper"]) {
+        --paper-outer: #0A0A09;
+        --paper-surface: #121211;
+        --surface-whisper: rgba(255, 255, 255, 0.034);
+        --surface-soft: rgba(255, 255, 255, 0.075);
+        --surface-press: rgba(255, 255, 255, 0.12);
+        --cell-normal-bg: #292926;
+        --cell-normal-fg: #F2F0EB;
+        --track-line: rgba(255, 255, 255, 0.12);
+
+        --ink: #F2F0EB;
+        --ink-soft: #C2BFB6;
+        --ink-hover: #DFDDD6;
+        --on-ink: #121211;
+        --gray-mid: #96938B;
+        --gray-muted: #62605A;
+
+        --signal-red: #E44834;
+        --signal-red-hover: #CF3D2A;
+        --signal-red-soft: rgba(228, 72, 52, 0.15);
+        --chassis-shadow: 0 20px 56px rgba(0, 0, 0, 0.42);
+      }
+    }
+
+    [data-theme="stage"] {
+      --paper-outer: #0A0A09;
+      --paper-surface: #121211;
+      --surface-whisper: rgba(255, 255, 255, 0.034);
+      --surface-soft: rgba(255, 255, 255, 0.075);
+      --surface-press: rgba(255, 255, 255, 0.12);
+      --cell-normal-bg: #292926;
+      --cell-normal-fg: #F2F0EB;
+      --track-line: rgba(255, 255, 255, 0.12);
+
+      --ink: #F2F0EB;
+      --ink-soft: #C2BFB6;
+      --ink-hover: #DFDDD6;
+      --on-ink: #121211;
+      --gray-mid: #96938B;
+      --gray-muted: #62605A;
+
+      --signal-red: #E44834;
+      --signal-red-hover: #CF3D2A;
+      --signal-red-soft: rgba(228, 72, 52, 0.15);
+      --chassis-shadow: 0 20px 56px rgba(0, 0, 0, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--paper-outer);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.55;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .page-shell {
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0;
+    }
+
+    .chassis {
+      width: 100%;
+      min-height: 100dvh;
+      background-color: var(--paper-surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 640px) {
+      .page-shell {
+        padding: 28px 20px 40px;
+      }
+      .chassis {
+        max-width: 600px;
+        min-height: 0;
+        border-radius: 12px;
+        box-shadow: var(--chassis-shadow);
+      }
+    }
+
+    .accent-edge {
+      height: 2.5px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--signal-red) 0%, var(--signal-red) 25%, transparent 25%);
+      opacity: 0.9;
+    }
+
+    /* Header */
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 54px;
+      padding: 8px 18px 4px;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink);
+      padding: 6px 8px;
+      margin-left: -8px;
+      border-radius: var(--radius-sm);
+      transition: background-color 0.12s ease;
+    }
+    .brand-lockup:hover {
+      background-color: var(--surface-whisper);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      background-color: var(--signal-red);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-meta {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--gray-muted);
+      margin-left: 2px;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .nav-btn {
+      min-height: 32px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: -0.005em;
+      text-decoration: none;
+      color: var(--gray-mid);
+      background-color: transparent;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+    .nav-btn:hover {
+      background-color: var(--surface-whisper);
+      color: var(--ink);
+    }
+    .nav-btn.is-active {
+      background-color: var(--surface-soft);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .theme-btn {
+      color: var(--gray-muted);
+      padding: 0 9px;
+      margin-left: 2px;
+    }
+
+    /* Main Content Flow */
+    .content-flow {
+      padding: 16px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    @media (min-width: 640px) {
+      .content-flow {
+        padding: 20px 24px 24px;
+      }
+    }
+
+    .hero-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .micro-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gray-muted);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.75rem, 5vw, 2.15rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    .hero-copy {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--gray-mid);
+    }
+
+    .summary-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .summary-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      background-color: var(--surface-soft);
+      padding: 4px 8px;
+      border-radius: var(--radius-xs);
+    }
+
+    .summary-tag.is-accent {
+      background-color: var(--signal-red-soft);
+      color: var(--signal-red);
+    }
+
+    .hairline-rule {
+      width: 100%;
+      height: 1px;
+      background-color: var(--track-line);
+    }
+
+    .policy-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .policy-card {
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background-color: var(--surface-whisper);
+      font-size: 13.5px;
+      line-height: 1.58;
+    }
+
+    .policy-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .policy-num {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: var(--radius-xs);
+      background-color: var(--surface-soft);
+      color: var(--gray-mid);
+      flex-shrink: 0;
+    }
+
+    .policy-copy {
+      margin: 0;
+      color: var(--gray-mid);
+    }
+
+    .policy-copy strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    a.inline-link {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid var(--track-line);
+      padding-bottom: 1px;
+      transition: border-color 0.12s ease, color 0.12s ease;
+    }
+    a.inline-link:hover {
+      color: var(--signal-red);
+      border-bottom-color: var(--signal-red);
+    }
+
+    /* Quiet Persistent Footer */
+    .site-footer {
+      margin-top: auto;
+      padding: 14px 20px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--gray-muted);
+    }
+
+    @media (min-width: 640px) {
+      .site-footer {
+        padding: 14px 24px 18px;
+      }
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      color: var(--gray-mid);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .footer-links a:hover {
+      color: var(--ink);
+    }
   </style>
 </head>
 <body>
-  <main>
-    <header>
-      <div class="brand"><span class="pip"></span><span>Metronomy</span></div>
-      <nav><a href="index.html">Support</a></nav>
-    </header>
-    <section>
-      <h1>Privacy Policy</h1>
-      <p>Effective Date: December 9, 2026</p>
-    </section>
-    <section>
-      <h2>Zero Data Collection</h2>
-      <p><strong>Metronomy</strong>, developed by Matthew Nielson, does not collect, transmit, rent, or sell any personal data, usage analytics, location data, or device identifiers. The app operates 100% offline on your device with zero third-party tracking or advertising SDKs.</p>
-    </section>
-    <section>
-      <h2>Local On-Device Storage</h2>
-      <p>Your tempo settings, custom beat matrices, theme preference, and named practice save states are stored exclusively locally on your iOS device. You can rename or delete saved states inside the app at any time, or remove all local data permanently by deleting the app.</p>
-    </section>
-    <section>
-      <h2>Contact</h2>
-      <p>If you have questions about this Privacy Policy, contact Matthew Nielson at <a class="inline" href="mailto:metronomyapphelp@gmail.com">metronomyapphelp@gmail.com</a>.</p>
-    </section>
-    <footer>
-      <span>© 2026 Matthew Nielson. All rights reserved.</span>
-      <span>Metronomy for iOS</span>
-    </footer>
-  </main>
+  <div class="page-shell">
+    <main class="chassis">
+      <div class="accent-edge" aria-hidden="true"></div>
+
+      <header class="site-header">
+        <a href="index.html" class="brand-lockup" aria-label="Metronomy Support Home">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span class="brand-title">Metronomy</span>
+          <span class="brand-meta tabular">v1.0</span>
+        </a>
+
+        <nav class="header-nav" aria-label="Site Navigation">
+          <a href="index.html" class="nav-btn">Support</a>
+          <a href="privacy.html" class="nav-btn is-active" aria-current="page">Privacy</a>
+          <button id="themeToggleBtn" type="button" class="nav-btn theme-btn" aria-label="Toggle Paper or Stage Dark Theme">Stage</button>
+        </nav>
+      </header>
+
+      <div class="content-flow">
+        <section class="hero-block">
+          <span class="micro-label">App Privacy · Metronomy for iOS</span>
+          <h1>Privacy Policy</h1>
+          <p class="hero-copy">Effective Date: December 9, 2026</p>
+
+          <div class="summary-tags">
+            <span class="summary-tag is-accent">Data Not Collected</span>
+            <span class="summary-tag">100% Offline</span>
+            <span class="summary-tag">No Ads or Tracking</span>
+          </div>
+        </section>
+
+        <div class="hairline-rule" aria-hidden="true"></div>
+
+        <section class="policy-list" aria-label="Privacy Policy Details">
+          <article class="policy-card">
+            <div class="policy-head">
+              <span class="policy-num tabular">01</span>
+              <span>Zero Data Collection</span>
+            </div>
+            <p class="policy-copy"><strong>Metronomy</strong>, developed by Matthew Nielson, does not collect, transmit, rent, or sell any personal data, usage analytics, location data, or device identifiers. The app operates 100% offline on your device with zero third-party tracking, analytics, or advertising SDKs, and makes no external network requests.</p>
+          </article>
+
+          <article class="policy-card">
+            <div class="policy-head">
+              <span class="policy-num tabular">02</span>
+              <span>Local On-Device Storage</span>
+            </div>
+            <p class="policy-copy">Your tempo settings, custom eighth-note and triplet beat grids, swing settings, click voice, theme preference, and named practice save states are stored exclusively locally on your iOS device. You can rename or delete saved states inside the app at any time, or remove all local data permanently by deleting the app.</p>
+          </article>
+
+          <article class="policy-card">
+            <div class="policy-head">
+              <span class="policy-num tabular">03</span>
+              <span>Support Correspondence</span>
+            </div>
+            <p class="policy-copy">If you email developer support directly, your email address and message are used solely to respond to your inquiry and are never shared or sold.</p>
+          </article>
+
+          <article class="policy-card">
+            <div class="policy-head">
+              <span class="policy-num tabular">04</span>
+              <span>Contact</span>
+            </div>
+            <p class="policy-copy">If you have questions about this Privacy Policy, contact <strong>Matthew Nielson</strong> at <a class="inline-link" href="mailto:metronomyapphelp@gmail.com">metronomyapphelp@gmail.com</a>.</p>
+          </article>
+        </section>
+      </div>
+
+      <footer class="site-footer">
+        <span>&copy; 2026 Matthew Nielson</span>
+        <div class="footer-links">
+          <a href="index.html">Support</a>
+          <span class="tabular">iOS v1.0</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('themeToggleBtn');
+      var meta = document.getElementById('themeColorMeta');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+      var currentTheme = prefersDark && prefersDark.matches ? 'stage' : 'paper';
+
+      function syncTheme(theme) {
+        currentTheme = theme;
+        root.setAttribute('data-theme', theme);
+        if (btn) btn.textContent = theme === 'stage' ? 'Paper' : 'Stage';
+        if (meta) meta.setAttribute('content', theme === 'stage' ? '#121211' : '#FAF9F6');
+      }
+
+      syncTheme(currentTheme);
+
+      if (btn) {
+        btn.addEventListener('click', function () {
+          syncTheme(currentTheme === 'stage' ? 'paper' : 'stage');
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

@@ -3,51 +3,598 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta id="themeColorMeta" name="theme-color" content="#FAF9F6" />
   <title>Metronomy — Support</title>
   <style>
-    :root { --outer:#F2F0EB; --surface:#FAF9F6; --ink:#141413; --mid:#6E6C66; --rule:#D6D4CE; --red:#DF3B26; }
-    * { box-sizing:border-box; border-radius:0; }
-    body { margin:0; padding:24px 16px; background:var(--outer); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif; line-height:1.6; }
-    main { max-width:640px; margin:0 auto; background:var(--surface); border:1px solid var(--ink); }
-    header { display:flex; align-items:center; justify-content:space-between; padding:16px 20px; border-bottom:1px solid var(--ink); }
-    .brand { display:flex; align-items:center; gap:10px; font-size:12px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; }
-    .pip { width:10px; height:10px; background:var(--red); display:inline-block; }
-    nav a { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink); text-decoration:none; padding:6px 10px; border:1px solid var(--ink); }
-    nav a:hover { background:var(--ink); color:var(--surface); }
-    section { padding:22px 20px; border-bottom:1px solid var(--rule); }
-    h1 { font-size:22px; margin:0 0 8px; letter-spacing:-0.02em; }
-    h2 { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--mid); margin:0 0 10px; }
-    p { margin:0 0 12px; font-size:14px; color:var(--mid); }
-    p:last-child { margin-bottom:0; }
-    strong { color:var(--ink); }
-    .contact-box { display:inline-block; margin-top:6px; padding:10px 14px; border:1px solid var(--ink); background:var(--ink); color:var(--surface); text-decoration:none; font-size:13px; font-weight:600; }
-    footer { padding:14px 20px; font-size:11px; color:var(--mid); display:flex; justify-content:space-between; }
+    :root {
+      --paper-outer: #F2F0EB;
+      --paper-surface: #FAF9F6;
+      --surface-whisper: rgba(24, 24, 22, 0.032);
+      --surface-soft: rgba(24, 24, 22, 0.068);
+      --surface-press: rgba(24, 24, 22, 0.11);
+      --cell-normal-bg: #E5E2D9;
+      --cell-normal-fg: #181816;
+      --track-line: rgba(24, 24, 22, 0.11);
+
+      --ink: #181816;
+      --ink-soft: #45433E;
+      --ink-hover: #2B2B28;
+      --on-ink: #FAF9F6;
+      --gray-mid: #78756E;
+      --gray-muted: #A6A39B;
+
+      --signal-red: #DC402C;
+      --signal-red-hover: #C63623;
+      --signal-red-soft: rgba(220, 64, 44, 0.11);
+
+      --radius-xs: 3px;
+      --radius-sm: 5px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+      --chassis-shadow: 0 20px 56px rgba(0, 0, 0, 0.07);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="paper"]) {
+        --paper-outer: #0A0A09;
+        --paper-surface: #121211;
+        --surface-whisper: rgba(255, 255, 255, 0.034);
+        --surface-soft: rgba(255, 255, 255, 0.075);
+        --surface-press: rgba(255, 255, 255, 0.12);
+        --cell-normal-bg: #292926;
+        --cell-normal-fg: #F2F0EB;
+        --track-line: rgba(255, 255, 255, 0.12);
+
+        --ink: #F2F0EB;
+        --ink-soft: #C2BFB6;
+        --ink-hover: #DFDDD6;
+        --on-ink: #121211;
+        --gray-mid: #96938B;
+        --gray-muted: #62605A;
+
+        --signal-red: #E44834;
+        --signal-red-hover: #CF3D2A;
+        --signal-red-soft: rgba(228, 72, 52, 0.15);
+        --chassis-shadow: 0 20px 56px rgba(0, 0, 0, 0.42);
+      }
+    }
+
+    [data-theme="stage"] {
+      --paper-outer: #0A0A09;
+      --paper-surface: #121211;
+      --surface-whisper: rgba(255, 255, 255, 0.034);
+      --surface-soft: rgba(255, 255, 255, 0.075);
+      --surface-press: rgba(255, 255, 255, 0.12);
+      --cell-normal-bg: #292926;
+      --cell-normal-fg: #F2F0EB;
+      --track-line: rgba(255, 255, 255, 0.12);
+
+      --ink: #F2F0EB;
+      --ink-soft: #C2BFB6;
+      --ink-hover: #DFDDD6;
+      --on-ink: #121211;
+      --gray-mid: #96938B;
+      --gray-muted: #62605A;
+
+      --signal-red: #E44834;
+      --signal-red-hover: #CF3D2A;
+      --signal-red-soft: rgba(228, 72, 52, 0.15);
+      --chassis-shadow: 0 20px 56px rgba(0, 0, 0, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--paper-outer);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.55;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .page-shell {
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0;
+    }
+
+    .chassis {
+      width: 100%;
+      min-height: 100dvh;
+      background-color: var(--paper-surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 640px) {
+      .page-shell {
+        padding: 28px 20px 40px;
+      }
+      .chassis {
+        max-width: 600px;
+        min-height: 0;
+        border-radius: 12px;
+        box-shadow: var(--chassis-shadow);
+      }
+    }
+
+    /* Top Accent Line */
+    .accent-edge {
+      height: 2.5px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--signal-red) 0%, var(--signal-red) 25%, transparent 25%);
+      opacity: 0.9;
+    }
+
+    /* Band 1: Quiet Typographic Header */
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 54px;
+      padding: 8px 18px 4px;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink);
+      padding: 6px 8px;
+      margin-left: -8px;
+      border-radius: var(--radius-sm);
+      transition: background-color 0.12s ease;
+    }
+    .brand-lockup:hover {
+      background-color: var(--surface-whisper);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      background-color: var(--signal-red);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-meta {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--gray-muted);
+      margin-left: 2px;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .nav-btn {
+      min-height: 32px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: -0.005em;
+      text-decoration: none;
+      color: var(--gray-mid);
+      background-color: transparent;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+    .nav-btn:hover {
+      background-color: var(--surface-whisper);
+      color: var(--ink);
+    }
+    .nav-btn.is-active {
+      background-color: var(--surface-soft);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .theme-btn {
+      color: var(--gray-muted);
+      padding: 0 9px;
+      margin-left: 2px;
+    }
+
+    /* Main Content Flow */
+    .content-flow {
+      padding: 16px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .content-flow {
+        padding: 20px 24px 24px;
+      }
+    }
+
+    /* Hero Band */
+    .hero-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .micro-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gray-muted);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.75rem, 5vw, 2.15rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    .hero-copy {
+      margin: 0;
+      font-size: 14px;
+      color: var(--gray-mid);
+      max-width: 52ch;
+    }
+
+    /* Subtle 4-Beat Quartet Strip echoing the app's grid */
+    .quartet-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .quartet-cell {
+      height: 36px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      background-color: var(--cell-normal-bg);
+      color: var(--cell-normal-fg);
+    }
+
+    .quartet-cell.is-accent {
+      background-color: var(--signal-red);
+      color: #FFFFFF;
+    }
+
+    .hairline-rule {
+      width: 100%;
+      height: 1px;
+      background-color: var(--track-line);
+    }
+
+    /* Section Headings */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gray-muted);
+    }
+
+    /* Contact Deck */
+    .contact-panel {
+      background-color: var(--surface-whisper);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-copy {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--gray-mid);
+    }
+
+    .contact-copy strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .primary-action {
+      min-height: 46px;
+      padding: 0 16px;
+      border-radius: var(--radius-md);
+      background-color: var(--ink);
+      color: var(--on-ink);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.12s ease;
+    }
+    .primary-action:hover {
+      background-color: var(--ink-hover);
+    }
+    .primary-action:active {
+      background-color: var(--signal-red);
+      color: #FFFFFF;
+    }
+
+    .meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .meta-tag {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--gray-mid);
+      background-color: var(--surface-soft);
+      padding: 3px 7px;
+      border-radius: var(--radius-xs);
+    }
+
+    /* Guide & Troubleshooting Cards (Matches App Guide Tab) */
+    .guide-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .guide-item {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background-color: var(--surface-whisper);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .guide-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .guide-num {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: var(--radius-xs);
+      background-color: var(--surface-soft);
+      color: var(--gray-mid);
+      flex-shrink: 0;
+    }
+
+    .guide-copy {
+      margin: 0;
+      color: var(--gray-mid);
+    }
+
+    .guide-copy strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Quiet Persistent Footer */
+    .site-footer {
+      margin-top: auto;
+      padding: 14px 20px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--gray-muted);
+    }
+
+    @media (min-width: 640px) {
+      .site-footer {
+        padding: 14px 24px 18px;
+      }
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      color: var(--gray-mid);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .footer-links a:hover {
+      color: var(--ink);
+    }
   </style>
 </head>
 <body>
-  <main>
-    <header>
-      <div class="brand"><span class="pip"></span><span>Metronomy</span></div>
-      <nav><a href="privacy.html">Privacy Policy</a></nav>
-    </header>
-    <section>
-      <h1>Metronomy Support</h1>
-      <p>A clean, easy-to-use metronome and adaptive tempo practice tool for iOS.</p>
-    </section>
-    <section>
-      <h2>Direct Developer Contact</h2>
-      <p>For technical support, bug reports, or feature requests, contact developer <strong>Matthew Nielson</strong> directly:</p>
-      <a class="contact-box" href="mailto:metronomyapphelp@gmail.com">metronomyapphelp@gmail.com</a>
-    </section>
-    <section>
-      <h2>Quick Troubleshooting</h2>
-      <p><strong>No Audio Output:</strong> Metronomy is engineered to play even when the iPhone hardware Silent Mode is active. Check your iPhone media volume buttons and verify the in-app Quick Mute icon next to Start/Stop is not muted.</p>
-      <p><strong>Saving Practice Progress:</strong> Tap <strong>Saves</strong> in the rhythm toolbar to name, load, or update your tempo ladder progress and custom subdivision grids.</p>
-    </section>
-    <footer>
-      <span>© 2026 Matthew Nielson. All rights reserved.</span>
-      <span>iOS v1.0</span>
-    </footer>
-  </main>
+  <div class="page-shell">
+    <main class="chassis">
+      <div class="accent-edge" aria-hidden="true"></div>
+
+      <header class="site-header">
+        <a href="index.html" class="brand-lockup" aria-label="Metronomy Support Home">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span class="brand-title">Metronomy</span>
+          <span class="brand-meta tabular">v1.0</span>
+        </a>
+
+        <nav class="header-nav" aria-label="Site Navigation">
+          <a href="index.html" class="nav-btn is-active" aria-current="page">Support</a>
+          <a href="privacy.html" class="nav-btn">Privacy</a>
+          <button id="themeToggleBtn" type="button" class="nav-btn theme-btn" aria-label="Toggle Paper or Stage Dark Theme">Stage</button>
+        </nav>
+      </header>
+
+      <div class="content-flow">
+        <section class="hero-block">
+          <span class="micro-label">Precision Metronome · iPhone</span>
+          <h1>Metronomy Support</h1>
+          <p class="hero-copy">A clean, easy-to-use metronome and adaptive tempo trainer built for daily practice and live performance. 100% offline—no ads, no subscriptions, and zero tracking.</p>
+
+          <div class="quartet-strip tabular" aria-hidden="true">
+            <div class="quartet-cell is-accent">1</div>
+            <div class="quartet-cell">2</div>
+            <div class="quartet-cell">3</div>
+            <div class="quartet-cell">4</div>
+          </div>
+        </section>
+
+        <section class="section-block" aria-labelledby="contactHeading">
+          <h2 id="contactHeading" class="section-heading">
+            <span>Direct Developer Contact</span>
+            <span>Response via Email</span>
+          </h2>
+          <div class="contact-panel">
+            <p class="contact-copy">For technical support, bug reports, or feature ideas, contact developer <strong>Matthew Nielson</strong> directly:</p>
+            <a class="primary-action" href="mailto:metronomyapphelp@gmail.com">
+              <span>metronomyapphelp@gmail.com</span>
+            </a>
+            <div class="meta-tags">
+              <span class="meta-tag">iOS 16.0+</span>
+              <span class="meta-tag">100% Offline</span>
+              <span class="meta-tag">No Account Required</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="hairline-rule" aria-hidden="true"></div>
+
+        <section class="section-block" aria-labelledby="guideHeading">
+          <h2 id="guideHeading" class="section-heading">
+            <span>Quick Guide &amp; Troubleshooting</span>
+            <span class="tabular">01–05</span>
+          </h2>
+
+          <div class="guide-list">
+            <article class="guide-item">
+              <div class="guide-head">
+                <span class="guide-num tabular">01</span>
+                <span>Audio Output, Silent Switch &amp; Lock Screen</span>
+              </div>
+              <p class="guide-copy">Metronomy is engineered to play even when the iPhone physical <strong>Silent</strong> switch is muted and continues steadily in the background or when locked. If you do not hear clicks, check your iPhone media volume buttons and confirm the in-app <strong>Quick Mute</strong> speaker icon beside Start/Stop is not muted. While locked, use Lock Screen or headphone <strong>Back / Forward</strong> controls to step BPM by <strong>−1 / +1</strong>.</p>
+            </article>
+
+            <article class="guide-item">
+              <div class="guide-head">
+                <span class="guide-num tabular">02</span>
+                <span>Beat Grid, Variable Swing &amp; Triplets</span>
+              </div>
+              <p class="guide-copy">Tap any main beat (<strong>1, 2, 3…</strong>) or offbeat (<strong>&amp;</strong> / <strong>a</strong>) pad to cycle <strong>Silent</strong>, <strong>Normal</strong>, and <strong>Accent</strong> across 8 time signatures (<strong>2/4, 3/4, 4/4, 5/4, 6/8, 7/8, 9/8, 12/8</strong>). Tap <strong>Straight / Swing / Triplets</strong> above the grid to switch between <strong>Eighths (1 &amp;)</strong> and <strong>Triplets (1 &amp; a)</strong>, adjust eighth-note swing continuously from <strong>50% to 75%</strong>, or quickly <strong>Fill / Clear</strong> offbeats.</p>
+            </article>
+
+            <article class="guide-item">
+              <div class="guide-head">
+                <span class="guide-num tabular">03</span>
+                <span>Adaptive Practice Mode</span>
+              </div>
+              <p class="guide-copy">Switch to <strong>Practice</strong> in the top bar to build speed smoothly. Tap <strong>Edit</strong> on the practice row to configure <strong>Start BPM</strong>, <strong>Goal BPM</strong>, <strong>BPM Step</strong>, and <strong>Clean / Miss</strong> repetition counts, then tap <strong>Clean</strong> or <strong>Miss</strong> after each rep to step your tempo automatically.</p>
+            </article>
+
+            <article class="guide-item">
+              <div class="guide-head">
+                <span class="guide-num tabular">04</span>
+                <span>Named Save States</span>
+              </div>
+              <p class="guide-copy">Tap <strong>Saves</strong> in the rhythm toolbar to store unlimited songs, drills, or warmups—preserving BPM, time signature, subdivision, swing %, click voice, custom beat grid, practice ladder progress, streaks, and session time. Tap <strong>Load</strong> to recall a state or <strong>Update</strong> to save new progress.</p>
+            </article>
+
+            <article class="guide-item">
+              <div class="guide-head">
+                <span class="guide-num tabular">05</span>
+                <span>Studio Voices, Stage Dark &amp; Quick Reset</span>
+              </div>
+              <p class="guide-copy">Open <strong>Setup</strong> to pick from five unpitched click voices (<strong>Click, Tick, Stick, Hat, Soft</strong>), switch between <strong>Paper</strong> and <strong>Stage Dark</strong> themes, or toggle peripheral <strong>Strobe</strong> and <strong>Haptics</strong>. Tap <strong>Metronomy</strong> twice in the top-left header (<strong>Reset · Sure?</strong>) to return to Basic 4/4 at 100 BPM without affecting your Saves.</p>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <footer class="site-footer">
+        <span>&copy; 2026 Matthew Nielson</span>
+        <div class="footer-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <span class="tabular">iOS v1.0</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('themeToggleBtn');
+      var meta = document.getElementById('themeColorMeta');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+      var currentTheme = prefersDark && prefersDark.matches ? 'stage' : 'paper';
+
+      function syncTheme(theme) {
+        currentTheme = theme;
+        root.setAttribute('data-theme', theme);
+        if (btn) btn.textContent = theme === 'stage' ? 'Paper' : 'Stage';
+        if (meta) meta.setAttribute('content', theme === 'stage' ? '#121211' : '#FAF9F6');
+      }
+
+      syncTheme(currentTheme);
+
+      if (btn) {
+        btn.addEventListener('click', function () {
+          syncTheme(currentTheme === 'stage' ? 'paper' : 'stage');
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
